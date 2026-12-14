@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Geist design tokens mapped onto shadcn/ui's variable names.
+ * Values follow Vercel's Geist gray scale (gray-100 … gray-1000)
+ * and background-100/200 for light and dark themes.
+ */
+:root {
+  --radius: 0.5rem;
+
+  --background: #ffffff; /* background-100 */
+  --background-subtle: #fafafa; /* background-200 */
+  --foreground: #171717; /* gray-1000 */
+
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2f2; /* gray-100 */
+  --secondary-foreground: #171717;
+  --muted: #f2f2f2;
+  --muted-foreground: #666666; /* gray-900 */
+  --subtle-foreground: #8f8f8f; /* gray-700 */
+  --accent: #ebebeb; /* gray-200 */
+  --accent-foreground: #171717;
+
+  --border: #ebebeb;
+  --border-strong: #c9c9c9; /* gray-500 */
+  --input: #ebebeb;
+  --ring: #a8a8a8; /* gray-600 */
+
+  --link: #0068d6; /* blue-900 */
+  --success: #16a34a;
+  --destructive: #da2f35;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --background-subtle: #000000;
+  --foreground: #ededed;
+
+  --card: #0a0a0a;
+  --card-foreground: #ededed;
+  --popover: #0a0a0a;
+  --popover-foreground: #ededed;
+
+  --primary: #ededed;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ededed;
+  --muted: #1a1a1a;
+  --muted-foreground: #a1a1a1;
+  --subtle-foreground: #878787;
+  --accent: #1f1f1f;
+  --accent-foreground: #ededed;
+
+  --border: #2e2e2e;
+  --border-strong: #454545;
+  --input: #2e2e2e;
+  --ring: #878787;
+
+  --link: #52a8ff;
+  --success: #4ade80;
+  --destructive: #ff6166;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-background-subtle: var(--background-subtle);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-foreground text-background;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+}
+
+/* Faint dotted grid used behind the hero. */
+@utility bg-dot-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+/* Mono uppercase labels: `eyebrow` above section titles, `meta-label` for smaller field labels. */
+@utility eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.12em] text-subtle-foreground;
+}
+
+@utility meta-label {
+  @apply font-mono text-[11px] uppercase tracking-[0.1em] text-subtle-foreground;
+}
