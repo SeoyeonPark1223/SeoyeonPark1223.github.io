@@ -100,6 +100,18 @@ export const experience: Experience[] = [
           },
         ],
       },
+      {
+        title: "Built a feedback loop from real user questions to proposed fixes",
+        blocks: [
+          {
+            list: [
+              "A weekly inspection sends the questions users asked the deployed assistant back through the current agent twice, grades both answers against an expectation drafted without seeing them, and tags each issue with a root cause.",
+              "Proposed fixes arrive as a merge request for review, with a trace viewer I built showing the evidence behind each verdict.",
+            ],
+          },
+        ],
+      },
+      
     ],
   },
   {
