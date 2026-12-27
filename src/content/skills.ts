@@ -1,7 +1,7 @@
 import type { Hobby, SkillGroup, SpokenLanguage } from "./types";
 
 export const skills: SkillGroup[] = [
-  { group: "Languages", items: ["Python", "Java", "JavaScript", "TypeScript"] },
+  { group: "Languages", items: ["Python", "Java", "C/C++", "JavaScript", "TypeScript"] },
   {
     group: "Frontend & Backend",
     items: ["React", "Next.js", "FastAPI", "Spring", "MySQL", "PostgreSQL", "Redis"],
