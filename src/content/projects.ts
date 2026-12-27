@@ -107,6 +107,17 @@ export const projects: Project[] = [
           },
         ],
       },
+      {
+        title: "Deployed it on Google Cloud",
+        blocks: [
+          {
+            list: [
+              "The frontend, FastAPI backend, and FastMCP server run as sidecar containers in one Cloud Run service that scales to zero.",
+              "Only the frontend is exposed, behind Identity-Aware Proxy.",
+            ],
+          },
+        ],
+      },
     ],
   },
   {
