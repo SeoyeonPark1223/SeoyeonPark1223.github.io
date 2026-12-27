@@ -5,10 +5,7 @@ import { DetailHeader } from "@/components/case-study/detail-header";
 import { NumberedSection } from "@/components/case-study/numbered-section";
 import { GitHubIcon } from "@/components/icons";
 import { TagList } from "@/components/tag-list";
-import { education, getSchool, schoolHref, type School } from "@/content";
-
-/** Page lede and link-preview description: the courses shown on the page. */
-const courseList = (item: School) => item.projects.map(({ course }) => course).join(", ");
+import { education, getSchool, schoolHref } from "@/content";
 
 export const dynamicParams = false;
 
@@ -24,12 +21,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = getSchool(slug);
   if (!item) return {};
-  const description = courseList(item);
   return {
     title: `${item.school} · Course projects`,
-    description,
+    description: item.tagline,
     alternates: { canonical: schoolHref(item) },
-    openGraph: { url: schoolHref(item), title: item.school, description },
+    openGraph: { url: schoolHref(item), title: item.school, description: item.tagline },
   };
 }
 
@@ -49,7 +45,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         back={{ label: "Education", href: "/#education" }}
         eyebrow="Course projects"
         title={item.school}
-        summary={courseList(item)}
+        summary={item.tagline}
       >
         <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-5">
           {facts.map((fact) => (

@@ -5,7 +5,7 @@ import { BulletList } from "@/components/bullet-list";
 import { Section, type HomeSectionProps } from "@/components/section";
 import { TagList } from "@/components/tag-list";
 import { Badge } from "@/components/ui/badge";
-import { caseStudyHref, projects, type Project } from "@/content";
+import { caseStudyHref, education, projects, schoolHref, type Project } from "@/content";
 
 function FeaturedCard({ item }: { item: Project }) {
   return (
@@ -48,7 +48,22 @@ function FeaturedCard({ item }: { item: Project }) {
 
 export function Projects({ index }: HomeSectionProps) {
   const featured = projects.filter((item) => item.featured);
-  const more = projects.filter((item) => !item.featured);
+  const more = [
+    ...projects
+      .filter((item) => !item.featured)
+      .map((item) => ({
+        href: caseStudyHref(item),
+        title: item.title,
+        tagline: item.tagline,
+        period: item.period,
+      })),
+    ...education.map((item) => ({
+      href: schoolHref(item),
+      title: item.projectsTitle,
+      tagline: item.tagline,
+      period: item.period,
+    })),
+  ];
 
   return (
     <Section
@@ -73,9 +88,9 @@ export function Projects({ index }: HomeSectionProps) {
           </h3>
           <ul className="mt-4 border-t">
             {more.map((item) => (
-              <li key={item.slug} className="border-b">
+              <li key={item.href} className="border-b">
                 <Link
-                  href={caseStudyHref(item)}
+                  href={item.href}
                   className="group grid gap-1 py-4 transition-colors sm:grid-cols-[minmax(0,14rem)_1fr_auto] sm:items-baseline sm:gap-6"
                 >
                   <span className="font-medium tracking-tight group-hover:underline group-hover:underline-offset-4">

@@ -234,7 +234,7 @@ export const projects: Project[] = [
     kind: "project",
     slug: "influy",
     title: "Influy",
-    tagline: "E-Commerce for Instagram sellers",
+    tagline: "E-Commerce for Instagram Sellers",
     role: "Backend Lead",
     team: "Team of 10 · CEOS IT Startup Club",
     period: "Mar – Aug 2025",

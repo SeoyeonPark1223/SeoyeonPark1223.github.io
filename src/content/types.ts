@@ -118,6 +118,10 @@ export type School = {
   degree: string;
   period: string;
   coursework: string[];
+  /** Title of the row linking to this page under "More projects". */
+  projectsTitle: string;
+  /** Project names: the page lede, link-preview description, and "More projects" row. */
+  tagline: string;
   projects: CourseProject[];
 };
 

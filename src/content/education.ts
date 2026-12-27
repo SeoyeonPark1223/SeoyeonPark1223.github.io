@@ -16,6 +16,8 @@ export const education: School[] = [
       "Algorithms and Analysis",
       "Software Engineering",
     ],
+    projectsTitle: "Hongik coursework",
+    tagline: "Bicycle Rental System, DeepCache Paper Reproduction",
     projects: [
       {
         course: "Software Engineering",
@@ -74,6 +76,8 @@ export const education: School[] = [
       "Operating Systems (CS162)",
       "Data Structures (CS61B)",
     ],
+    projectsTitle: "UC Berkeley coursework",
+    tagline: "Pintos, RookieDB, Pacman/Ghostbusters, BYOW",
     projects: [
       {
         course: "Operating Systems and System Programming (CS162)",
