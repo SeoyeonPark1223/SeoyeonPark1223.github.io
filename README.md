@@ -29,7 +29,7 @@ All copy lives in `src/content/`; pages only render it.
 | `experience.ts` | Work case studies (`/work/[slug]`) |
 | `projects.ts` | Project case studies (`/projects/[slug]`); `featured: true` gets a large card |
 | `skills.ts` | Skills, spoken languages, "Outside work" |
-| `education.ts` | Schools with coursework, overall GPA |
+| `education.ts` | Schools with coursework and course projects (`/education/[slug]`), overall GPA |
 | `activities.ts` | Activities & honors, certificates |
 | `types.ts` | The shapes above, documented |
 | `index.ts` | Re-exports everything; import from `@/content` |
@@ -47,11 +47,11 @@ the numbered eyebrows ("01 · …") follow. Header links live in `src/lib/site.t
 
 ```
 src/
-  app/                 routes: home, work/[slug], projects/[slug], 404, sitemap, robots
+  app/                 routes: home, education/[slug], work/[slug], projects/[slug], 404, sitemap, robots
   components/
     ui/                shadcn/ui primitives (button, badge)
     home/              home page sections
-    case-study/        work and project detail pages: header, blocks, video
+    case-study/        detail pages: header, numbered sections, blocks, video
   content/             typed site content
   lib/                 site config and helpers
 ```

@@ -1,10 +1,10 @@
 import { BulletList } from "@/components/bullet-list";
 import { AdjacentLink } from "@/components/case-study/adjacent-link";
-import { BlockView, FigureView } from "@/components/case-study/blocks";
+import { FigureView } from "@/components/case-study/blocks";
 import { CaseStudyHeader } from "@/components/case-study/case-study-header";
 import { MetricGrid } from "@/components/case-study/metric-grid";
+import { NumberedSection } from "@/components/case-study/numbered-section";
 import type { CaseStudy } from "@/content";
-import { slugify } from "@/lib/slugify";
 
 type Props = {
   item: CaseStudy;
@@ -47,23 +47,12 @@ export function CaseStudyView({ item, back, previous, next }: Props) {
           ) : null}
 
           {item.sections.map((section, index) => (
-            <section
+            <NumberedSection
               key={section.title}
-              id={slugify(section.title)}
-              className="mt-12 scroll-mt-24 first:mt-0"
-            >
-              <h2 className="flex gap-3 text-xl font-semibold tracking-tight text-balance">
-                <span className="pt-1.5 font-mono text-xs font-normal text-subtle-foreground">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {section.title}
-              </h2>
-              <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-foreground/85">
-                {section.blocks.map((block, blockIndex) => (
-                  <BlockView key={blockIndex} block={block} />
-                ))}
-              </div>
-            </section>
+              number={index + 1}
+              title={section.title}
+              blocks={section.blocks}
+            />
           ))}
         </div>
 

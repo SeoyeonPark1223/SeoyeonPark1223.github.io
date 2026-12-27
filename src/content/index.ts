@@ -1,6 +1,7 @@
+import { education } from "./education";
 import { experience } from "./experience";
 import { projects } from "./projects";
-import type { CaseStudy } from "./types";
+import type { CaseStudy, School } from "./types";
 
 export * from "./types";
 export { activities, certificateGroups } from "./activities";
@@ -12,6 +13,11 @@ export { languages, outsideWork, skills } from "./skills";
 
 export const caseStudyHref = (item: CaseStudy) =>
   item.kind === "experience" ? `/work/${item.slug}/` : `/projects/${item.slug}/`;
+
+export const schoolHref = (item: School) => `/education/${item.slug}/`;
+
+export const getSchool = (slug: string) =>
+  education.find((item) => item.slug === slug);
 
 export const getExperience = (slug: string) =>
   experience.find((item) => item.slug === slug);

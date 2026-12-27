@@ -1,5 +1,8 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
 import { Section, type HomeSectionProps } from "@/components/section";
-import { education, gpa } from "@/content";
+import { education, gpa, schoolHref } from "@/content";
 
 export function Education({ index }: HomeSectionProps) {
   return (
@@ -16,6 +19,14 @@ export function Education({ index }: HomeSectionProps) {
               <span className="text-foreground">Coursework: </span>
               {item.coursework.join(", ")}
             </p>
+            <Link
+              href={schoolHref(item)}
+              className="group mt-3 inline-flex items-center gap-1 text-sm font-medium"
+            >
+              View course projects
+              <span className="sr-only"> from {item.school}</span>
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </li>
         ))}
         <li className="flex items-baseline justify-between gap-6 py-5">

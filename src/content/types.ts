@@ -25,8 +25,8 @@ export type Figure = {
 export type Video = {
   /** MP4 path under `public/`. */
   src: string;
-  /** Still frame shown before playback, path under `public/`. */
-  poster: string;
+  /** Optional still shown before playback, path under `public/`. Defaults to the first frame. */
+  poster?: string;
   /** Describes the video for screen readers. */
   label: string;
   width: number;
@@ -102,11 +102,23 @@ export type SpokenLanguage = { name: string; level: string };
 /** `icon` picks the icon in `components/home/skills.tsx`. */
 export type Hobby = { label: string; icon: "tennis" | "film" | "fruit" };
 
+/** A course project, shown as one section of its school's page. */
+export type CourseProject = {
+  /** Course name, e.g. "Data Structures (CS61B)". */
+  course: string;
+  stack: string[];
+  /** Link to the source code, if it is public. */
+  repo?: string;
+  blocks: Block[];
+};
+
 export type School = {
+  slug: string;
   school: string;
   degree: string;
   period: string;
   coursework: string[];
+  projects: CourseProject[];
 };
 
 export type Activity = {
